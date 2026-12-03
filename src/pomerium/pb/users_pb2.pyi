@@ -589,39 +589,17 @@ class PomeriumSession(google.protobuf.message.Message):
         ) -> None: ...
         def ClearField(self, field_name: typing.Literal["email", b"email", "id", b"id", "name", b"name"]) -> None: ...
 
-    @typing.final
-    class ClaimsEntry(google.protobuf.message.Message):
-        DESCRIPTOR: google.protobuf.descriptor.Descriptor
-
-        KEY_FIELD_NUMBER: builtins.int
-        VALUE_FIELD_NUMBER: builtins.int
-        key: builtins.str
-        @property
-        def value(self) -> google.protobuf.struct_pb2.ListValue: ...
-        def __init__(
-            self,
-            *,
-            key: builtins.str = ...,
-            value: google.protobuf.struct_pb2.ListValue | None = ...,
-        ) -> None: ...
-        def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
-        def ClearField(self, field_name: typing.Literal["key", b"key", "value", b"value"]) -> None: ...
-
     ID_FIELD_NUMBER: builtins.int
     USER_FIELD_NUMBER: builtins.int
-    GROUPS_FIELD_NUMBER: builtins.int
     ISSUER_FIELD_NUMBER: builtins.int
     ACCESSED_AT_FIELD_NUMBER: builtins.int
     ISSUED_AT_FIELD_NUMBER: builtins.int
     EXPIRES_AT_FIELD_NUMBER: builtins.int
     AUDIENCE_FIELD_NUMBER: builtins.int
-    CLAIMS_FIELD_NUMBER: builtins.int
     id: builtins.str
     issuer: builtins.str
     @property
     def user(self) -> global___PomeriumSession.User: ...
-    @property
-    def groups(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___PomeriumSession.Group]: ...
     @property
     def accessed_at(self) -> google.protobuf.timestamp_pb2.Timestamp: ...
     @property
@@ -630,23 +608,19 @@ class PomeriumSession(google.protobuf.message.Message):
     def expires_at(self) -> google.protobuf.timestamp_pb2.Timestamp: ...
     @property
     def audience(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.str]: ...
-    @property
-    def claims(self) -> google.protobuf.internal.containers.MessageMap[builtins.str, google.protobuf.struct_pb2.ListValue]: ...
     def __init__(
         self,
         *,
         id: builtins.str = ...,
         user: global___PomeriumSession.User | None = ...,
-        groups: collections.abc.Iterable[global___PomeriumSession.Group] | None = ...,
         issuer: builtins.str = ...,
         accessed_at: google.protobuf.timestamp_pb2.Timestamp | None = ...,
         issued_at: google.protobuf.timestamp_pb2.Timestamp | None = ...,
         expires_at: google.protobuf.timestamp_pb2.Timestamp | None = ...,
         audience: collections.abc.Iterable[builtins.str] | None = ...,
-        claims: collections.abc.Mapping[builtins.str, google.protobuf.struct_pb2.ListValue] | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["accessed_at", b"accessed_at", "expires_at", b"expires_at", "issued_at", b"issued_at", "user", b"user"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["accessed_at", b"accessed_at", "audience", b"audience", "claims", b"claims", "expires_at", b"expires_at", "groups", b"groups", "id", b"id", "issued_at", b"issued_at", "issuer", b"issuer", "user", b"user"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["accessed_at", b"accessed_at", "audience", b"audience", "expires_at", b"expires_at", "id", b"id", "issued_at", b"issued_at", "issuer", b"issuer", "user", b"user"]) -> None: ...
 
 global___PomeriumSession = PomeriumSession
 
@@ -714,20 +688,46 @@ global___GetPomeriumSessionRequest = GetPomeriumSessionRequest
 class GetPomeriumSessionResponse(google.protobuf.message.Message):
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
+    @typing.final
+    class ClaimsEntry(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+        KEY_FIELD_NUMBER: builtins.int
+        VALUE_FIELD_NUMBER: builtins.int
+        key: builtins.str
+        @property
+        def value(self) -> google.protobuf.struct_pb2.ListValue: ...
+        def __init__(
+            self,
+            *,
+            key: builtins.str = ...,
+            value: google.protobuf.struct_pb2.ListValue | None = ...,
+        ) -> None: ...
+        def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["key", b"key", "value", b"value"]) -> None: ...
+
     SESSION_FIELD_NUMBER: builtins.int
-    ASSOCIATED_SESSIONS_FIELD_NUMBER: builtins.int
+    GROUPS_FIELD_NUMBER: builtins.int
+    CLAIMS_FIELD_NUMBER: builtins.int
     @property
     def session(self) -> global___PomeriumSession: ...
     @property
-    def associated_sessions(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___PomeriumSession]: ...
+    def groups(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___PomeriumSession.Group]:
+        """the directory groups of the session's user"""
+
+    @property
+    def claims(self) -> google.protobuf.internal.containers.MessageMap[builtins.str, google.protobuf.struct_pb2.ListValue]:
+        """the session's identity provider claims"""
+
     def __init__(
         self,
         *,
         session: global___PomeriumSession | None = ...,
-        associated_sessions: collections.abc.Iterable[global___PomeriumSession] | None = ...,
+        groups: collections.abc.Iterable[global___PomeriumSession.Group] | None = ...,
+        claims: collections.abc.Mapping[builtins.str, google.protobuf.struct_pb2.ListValue] | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["session", b"session"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["associated_sessions", b"associated_sessions", "session", b"session"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["claims", b"claims", "groups", b"groups", "session", b"session"]) -> None: ...
 
 global___GetPomeriumSessionResponse = GetPomeriumSessionResponse
 
