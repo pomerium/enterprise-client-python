@@ -15,9 +15,9 @@ require-command() {
 get-tool-version() {
 	local _tool="${1?"tool is required"}"
 
-	require-command asdf
+	require-command mise
 
-	asdf current --no-header "$_tool" | tr -s ' ' | cut -d ' ' -f2
+	mise current "$_tool"
 }
 
 update-pomerium() {
@@ -31,10 +31,10 @@ update-pomerium() {
 update-tools() {
 	pushd "$_project_root"
 
-	require-command asdf
+	require-command mise
 
-	asdf install python 3.14.2
-	asdf set python 3.14.2
+	mise upgrade --bump --pin \
+		python@3.14
 
 	popd
 }
